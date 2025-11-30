@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Image Compression</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⚡ Smart Image Compression</h1>
+      <p>Choose compression algorithm and visualize results instantly</p>
+    </header>
+
+    <div class="main-grid">
+      <!-- Upload + Controls -->
+      <div class="card upload-section">
+        <div id="dropZone" class="upload-box">
+          <input type="file" id="fileInput" accept="image/*" hidden />
+          <div class="upload-content">
+            <img src="https://cdn-icons-png.flaticon.com/512/1828/1828911.png" alt="Upload" />
+            <p>Drag & Drop or <span>Browse</span></p>
+            <small>Supports JPG, PNG, WebP (Max 10MB)</small>
+          </div>
+        </div>
+
+        <div class="platform-buttons">
+          <button class="platform-btn active" data-platform="facebook">Facebook</button>
+          <button class="platform-btn" data-platform="instagram">Instagram</button>
+          <button class="platform-btn" data-platform="whatsapp">WhatsApp</button>
+          <button class="platform-btn" data-platform="twitter">Twitter / X</button>
+        </div>
+
+        <!-- Algorithm selection -->
+        <div class="algo-select">
+          <label>Choose Algorithm:</label>
+          <select id="algorithmSelect">
+            <option value="deflate">Deflate</option>
+            <option value="vp8">VP8 (WebP)</option>
+            <option value="both">Both</option>
+          </select>
+        </div>
+
+        <button id="compressBtn" class="compress-btn">🚀 Compress Image</button>
+      </div>
+
+      <!-- Preview + Chart -->
+      <div class="card preview-section">
+        <div class="preview-grid">
+          <div class="preview">
+            <div class="image-box">
+              <img id="originalPreview" src="" alt="Original" />
+              <div class="placeholder"><span>Original Image</span></div>
+            </div>
+            <p>Original Size: <span id="originalSize">- MB</span></p>
+          </div>
+
+          <div class="preview">
+            <div class="image-box">
+              <img id="compressedPreview" src="" alt="Compressed" />
+              <div class="placeholder"><span>Compressed Image</span></div>
+            </div>
+          </div>
+        </div>
+
+        <canvas id="chart" style="display:none; margin-top:1.5rem;"></canvas>
+
+        <a id="downloadBtn" class="download-btn" style="display:none" download>
+          ⬇️ Download Compressed Image
+        </a>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2025 Smart Compression</p>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
